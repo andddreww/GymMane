@@ -18,10 +18,8 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 
     plugins.withId("com.android.library") {
-        afterEvaluate {
-            extensions.findByType(LibraryExtension::class.java)?.apply {
-                compileSdk = 36
-            }
+        configure<LibraryExtension> {
+            compileSdk = 36
         }
     }
 }
