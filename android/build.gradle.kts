@@ -17,13 +17,11 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 
-    if (project.path != ":app") {
-        project.evaluationDependsOn(":app")
-    }
-
     plugins.withId("com.android.library") {
-        extensions.configure<LibraryExtension> {
-            compileSdk = 36
+        afterEvaluate {
+            extensions.findByType(LibraryExtension::class.java)?.apply {
+                compileSdk = 36
+            }
         }
     }
 }
